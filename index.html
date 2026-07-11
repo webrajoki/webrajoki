@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arsyah Khairizal | Junior Software Engineer</title>
+  <meta name="description"
+    content="Portfolio profesional Arsyah Khairizal — Junior Software Engineer yang berdedikasi dalam arsitektur web modern, front-end development, dan menciptakan aplikasi web yang interaktif.">
+  <meta name="keywords" content="Arsyah Khairizal, Junior Software Engineer, Frontend Developer, Web Development, Portfolio">
+  <meta name="author" content="Arsyah Khairizal">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Arsyah Khairizal | Junior Software Engineer">
+  <meta property="og:description" content="Portfolio profesional seorang Junior Software Engineer.">
+  <meta property="og:type" content="website">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Custom Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-outline"></div>
+
+  <!-- 3D Background Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Navigation -->
+  <nav id="main-nav">
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <span class="logo-bracket">&lt;</span>AK<span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" id="nav-about">Tentang</a></li>
+        <li><a href="#skills" id="nav-skills">Keahlian</a></li>
+        <li><a href="#experience" id="nav-experience">Pengalaman</a></li>
+        <li><a href="#projects" id="nav-projects">Proyek</a></li>
+        <li><a href="#contact" id="nav-contact">Kontak</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge fade-up">
+          <span class="badge-dot"></span> Tersedia untuk proyek baru
+        </div>
+        <h1 class="fade-up">
+          Halo! Saya <span class="gradient-text">Arsyah Khairizal</span>
+        </h1>
+        <div class="typed-wrapper fade-up">
+          <span class="typed-prefix">Seorang </span>
+          <span id="typed-text" class="typed-dynamic"></span>
+          <span class="typed-cursor">|</span>
+        </div>
+        <p class="fade-up hero-desc">
+          Junior Software Engineer yang berdedikasi dalam arsitektur web modern, pengembangan front-end,
+          dan menciptakan aplikasi web yang interaktif dan berkinerja tinggi.
+        </p>
+        <div class="hero-btns fade-up">
+          <a href="#projects" class="btn btn-primary" id="btn-lihat-karya">
+            <i class="ph ph-briefcase"></i> Lihat Karya Saya
+          </a>
+          <a href="#contact" class="btn btn-outline" id="btn-hubungi">
+            <i class="ph ph-paper-plane-tilt"></i> Hubungi Saya
+          </a>
+        </div>
+        <div class="hero-socials fade-up">
+          <a href="https://github.com/" target="_blank" rel="noopener" class="social-icon" id="hero-github" aria-label="GitHub">
+            <i class="ph ph-github-logo"></i>
+          </a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener" class="social-icon" id="hero-linkedin" aria-label="LinkedIn">
+            <i class="ph ph-linkedin-logo"></i>
+          </a>
+          <a href="mailto:makrempitt012@gmail.com" class="social-icon" id="hero-email" aria-label="Email">
+            <i class="ph ph-envelope-simple"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3D Character Container -->
+      <div class="hero-3d-character" id="hero-character-container"></div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" id="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line">
+        <div class="scroll-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section-padding" id="about">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-label">Tentang Saya</span>
+        <h2>Membangun dengan <span class="gradient-text">Kualitas & Dedikasi</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="glass-panel about-text fade-up">
+          <p>
+            Sebagai seorang <strong>Junior Software Engineer</strong> yang fokus pada pengembangan website modern,
+            saya mendedikasikan diri untuk mengubah ide menjadi aplikasi web yang interaktif, responsif,
+            dan fungsional.
+          </p>
+          <p>
+            Saya percaya bahwa setiap proyek—besar maupun kecil—berhak mendapatkan perhatian penuh terhadap
+            detail dan penulisan kode yang bersih. Fokus utama saya adalah menciptakan website yang tidak
+            hanya berjalan dengan baik, tetapi juga mudah dipelihara dan memberikan kenyamanan maksimal bagi
+            pengguna akhir.
+          </p>
+          <p>
+            Saya percaya pada kode yang tidak hanya fungsional tetapi juga mudah dipelihara, aman, dan
+            indah dipandang.
+          </p>
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <i class="ph ph-check-circle"></i>
+              <span>Clean & Maintainable Code</span>
+            </div>
+            <div class="highlight-item">
+              <i class="ph ph-check-circle"></i>
+              <span>Responsive & Mobile-First Design</span>
+            </div>
+            <div class="highlight-item">
+              <i class="ph ph-check-circle"></i>
+              <span>Performance Optimized</span>
+            </div>
+            <div class="highlight-item">
+              <i class="ph ph-check-circle"></i>
+              <span>User-Centered Approach</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="about-stats fade-up">
+          <div class="stat-card glass-panel">
+            <div class="stat-number" data-target="15">0</div>
+            <div class="stat-label">Proyek Selesai</div>
+          </div>
+          <div class="stat-card glass-panel">
+            <div class="stat-number" data-target="2">0</div>
+            <div class="stat-label">Tahun Pengalaman</div>
+          </div>
+          <div class="stat-card glass-panel">
+            <div class="stat-number" data-target="500">0</div>
+            <div class="stat-label">Jam Coding</div>
+          </div>
+          <div class="stat-card glass-panel">
+            <div class="stat-number" data-target="10">0</div>
+            <div class="stat-label">Klien Puas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="section-padding" id="skills">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-label">Keahlian</span>
+        <h2>Tech <span class="gradient-text">Stack & Skills</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="skills-layout">
+        <!-- Skill Bars -->
+        <div class="skill-bars fade-up">
+          <h3 class="skills-category-title">Keahlian Utama</h3>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>HTML & CSS</span>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="90"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>JavaScript</span>
+              <span class="skill-percent">80%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="80"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>PHP & MySQL</span>
+              <span class="skill-percent">75%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="75"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>React.js</span>
+              <span class="skill-percent">65%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="65"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label">
+              <span>UI/UX Design</span>
+              <span class="skill-percent">70%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="70"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Badges -->
+        <div class="tech-badges fade-up">
+          <h3 class="skills-category-title">Teknologi & Tools</h3>
+          <div class="badges-grid">
+            <div class="tech-badge" id="badge-html"><i class="ph ph-code"></i><span>HTML5</span></div>
+            <div class="tech-badge" id="badge-css"><i class="ph ph-paint-brush"></i><span>CSS3</span></div>
+            <div class="tech-badge" id="badge-js"><i class="ph ph-lightning"></i><span>JavaScript</span></div>
+            <div class="tech-badge" id="badge-react"><i class="ph ph-atom"></i><span>React</span></div>
+            <div class="tech-badge" id="badge-php"><i class="ph ph-database"></i><span>PHP</span></div>
+            <div class="tech-badge" id="badge-mysql"><i class="ph ph-cylinder"></i><span>MySQL</span></div>
+            <div class="tech-badge" id="badge-git"><i class="ph ph-git-branch"></i><span>Git</span></div>
+            <div class="tech-badge" id="badge-figma"><i class="ph ph-figma-logo"></i><span>Figma</span></div>
+            <div class="tech-badge" id="badge-tailwind"><i class="ph ph-wind"></i><span>Tailwind</span></div>
+            <div class="tech-badge" id="badge-bootstrap"><i class="ph ph-layout"></i><span>Bootstrap</span></div>
+            <div class="tech-badge" id="badge-gsap"><i class="ph ph-sparkle"></i><span>GSAP</span></div>
+            <div class="tech-badge" id="badge-threejs"><i class="ph ph-cube"></i><span>Three.js</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section class="section-padding" id="experience">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-label">Perjalanan</span>
+        <h2>Pengalaman & <span class="gradient-text">Keahlian</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="timeline">
+        <!-- Timeline item 1 -->
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-panel">
+            <div class="timeline-header">
+              <div>
+                <h3>Pengembangan Proyek Independen</h3>
+                <div class="timeline-role" style="color: var(--accent-color);">Freelance & Personal Projects</div>
+              </div>
+              <div class="timeline-date">
+                <i class="ph ph-calendar"></i> 2023 – Sekarang
+              </div>
+            </div>
+            <p>
+              Membangun berbagai aplikasi web yang responsif secara mandiri. Berfokus pada perancangan
+              antarmuka yang ramah pengguna (UI/UX) serta mengoptimalkan performa halaman. Saya terbiasa
+              menerjemahkan kebutuhan klien atau ide bisnis ke dalam bentuk kode yang terstruktur.
+            </p>
+            <div class="timeline-tags">
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline item 2 -->
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot timeline-dot--pink"></div>
+          <div class="timeline-content glass-panel">
+            <div class="timeline-header">
+              <div>
+                <h3>Intensive Web Development Bootcamp</h3>
+                <div class="timeline-role" style="color: var(--accent-secondary);">Pelatihan & Sertifikasi</div>
+              </div>
+              <div class="timeline-date">
+                <i class="ph ph-calendar"></i> 2022 – 2023
+              </div>
+            </div>
+            <p>
+              Menyelesaikan pelatihan intensif yang berfokus pada ekosistem web modern (Frontend dan Backend).
+              Memiliki fondasi yang kuat dalam penerapan arsitektur perangkat lunak yang baik, pembuatan API,
+              dan manajemen basis data secara efisien.
+            </p>
+            <div class="timeline-tags">
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">REST API</span>
+              <span class="tag">Agile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="section-padding" id="projects">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-label">Portofolio</span>
+        <h2>Proyek <span class="gradient-text">Unggulan</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="project-grid">
+        <!-- Project 1 -->
+        <div class="project-card glass-panel fade-up" id="project-1">
+          <div class="project-image-wrap">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80"
+              alt="Website Profil Perusahaan" class="project-image" />
+            <div class="project-overlay">
+              <a href="#" class="overlay-btn" id="proj1-demo">
+                <i class="ph ph-arrow-square-out"></i> Live Demo
+              </a>
+              <a href="#" class="overlay-btn overlay-btn--github" id="proj1-github">
+                <i class="ph ph-github-logo"></i> GitHub
+              </a>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-number">01</div>
+            <h3 class="project-title">Website Profil Perusahaan</h3>
+            <p class="project-desc">Website interaktif dan modern untuk perusahaan dengan animasi responsif,
+              galeri layanan, dan formulir kontak dinamis.</p>
+            <div class="project-tags">
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">GSAP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card glass-panel fade-up" id="project-2">
+          <div class="project-image-wrap">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80"
+              alt="Platform E-Commerce Modern" class="project-image" />
+            <div class="project-overlay">
+              <a href="#" class="overlay-btn" id="proj2-demo">
+                <i class="ph ph-arrow-square-out"></i> Live Demo
+              </a>
+              <a href="#" class="overlay-btn overlay-btn--github" id="proj2-github">
+                <i class="ph ph-github-logo"></i> GitHub
+              </a>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-number">02</div>
+            <h3 class="project-title">Platform E-Commerce Modern</h3>
+            <p class="project-desc">Tampilan depan web toko online yang sangat responsif, dilengkapi dengan
+              fitur keranjang belanja dan animasi interaktif.</p>
+            <div class="project-tags">
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Tailwind</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card glass-panel fade-up" id="project-3">
+          <div class="project-image-wrap">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80"
+              alt="Sistem Reservasi Layanan" class="project-image" />
+            <div class="project-overlay">
+              <a href="#" class="overlay-btn" id="proj3-demo">
+                <i class="ph ph-arrow-square-out"></i> Live Demo
+              </a>
+              <a href="#" class="overlay-btn overlay-btn--github" id="proj3-github">
+                <i class="ph ph-github-logo"></i> GitHub
+              </a>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-number">03</div>
+            <h3 class="project-title">Sistem Reservasi Layanan</h3>
+            <p class="project-desc">Aplikasi pemesanan jasa dengan sistem kalender dinamis, konfirmasi
+              otomatis, dan manajemen jadwal yang efisien.</p>
+            <div class="project-tags">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Bootstrap</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section-padding" id="contact">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-label">Kontak</span>
+        <h2>Mari <span class="gradient-text">Berkolaborasi</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info fade-up">
+          <h3>Siap untuk berkolaborasi?</h3>
+          <p>Baik Anda memiliki pertanyaan, proposal proyek, atau sekadar ingin menyapa —
+            saya selalu terbuka untuk diskusi baru yang menarik.</p>
+
+          <div class="contact-methods">
+            <a href="mailto:makrempitt012@gmail.com" class="contact-method" id="contact-email-link">
+              <div class="contact-method-icon">
+                <i class="ph ph-envelope-simple"></i>
+              </div>
+              <div>
+                <div class="contact-method-label">Email</div>
+                <div class="contact-method-value">makrempitt012@gmail.com</div>
+              </div>
+            </a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener" class="contact-method" id="contact-linkedin-link">
+              <div class="contact-method-icon contact-method-icon--pink">
+                <i class="ph ph-linkedin-logo"></i>
+              </div>
+              <div>
+                <div class="contact-method-label">LinkedIn</div>
+                <div class="contact-method-value">Arsyah Khairizal</div>
+              </div>
+            </a>
+            <a href="https://github.com/" target="_blank" rel="noopener" class="contact-method" id="contact-github-link">
+              <div class="contact-method-icon contact-method-icon--white">
+                <i class="ph ph-github-logo"></i>
+              </div>
+              <div>
+                <div class="contact-method-label">GitHub</div>
+                <div class="contact-method-value">github.com/arsyah</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <form class="glass-panel contact-form fade-up" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="form-name">Nama Lengkap</label>
+            <div class="input-wrap">
+              <i class="ph ph-user input-icon"></i>
+              <input type="text" id="form-name" name="name" placeholder="Nama Anda" required autocomplete="name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="form-email">Alamat Email</label>
+            <div class="input-wrap">
+              <i class="ph ph-envelope input-icon"></i>
+              <input type="email" id="form-email" name="email" placeholder="email@example.com" required autocomplete="email">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="form-subject">Subjek</label>
+            <div class="input-wrap">
+              <i class="ph ph-chat-text input-icon"></i>
+              <input type="text" id="form-subject" name="subject" placeholder="Topik pesan Anda">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="form-message">Pesan</label>
+            <textarea id="form-message" name="message" rows="5" placeholder="Ceritakan tentang proyek atau pertanyaan Anda..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="form-submit">
+            <i class="ph ph-paper-plane-tilt"></i>
+            <span>Kirim Pesan</span>
+          </button>
+          <div id="form-success" class="form-success" style="display:none;">
+            <i class="ph ph-check-circle"></i> Pesan terkirim! Saya akan segera membalas.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="main-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo">
+          <span class="logo-bracket">&lt;</span>AK<span class="logo-bracket">/&gt;</span>
+        </span>
+        <p>Membangun web yang lebih indah, satu baris kode pada satu waktu.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">Tentang</a>
+        <a href="#skills">Keahlian</a>
+        <a href="#projects">Proyek</a>
+        <a href="#contact">Kontak</a>
+      </div>
+      <div class="footer-socials">
+        <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub" id="footer-github"><i class="ph ph-github-logo"></i></a>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" id="footer-linkedin"><i class="ph ph-linkedin-logo"></i></a>
+        <a href="mailto:makrempitt012@gmail.com" aria-label="Email" id="footer-email"><i class="ph ph-envelope-simple"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Arsyah Khairizal. Dibuat dengan <i class="ph ph-heart" style="color: var(--accent-secondary);"></i> dan banyak kopi.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- Three.js for 3D Background -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <!-- GSAP for Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- Custom Logic -->
+  <script src="js/3d-scene.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+
+</html>
