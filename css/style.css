@@ -59,6 +59,34 @@ html::-webkit-scrollbar { width: 6px; }
 html::-webkit-scrollbar-track { background: var(--bg-color); }
 html::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 3px; }
 
+/* ============================================
+   SCROLL REVEAL SYSTEM
+   ============================================ */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(0.25, 0.8, 0.25, 1),
+              transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: opacity, transform;
+}
+
+/* Timeline items slide in from left */
+.timeline-item.reveal-hidden {
+  transform: translateX(-40px);
+}
+
+/* Tech badges scale up */
+.tech-badge.reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px) scale(0.85);
+}
+
+.revealed {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+
 body {
   font-family: var(--font-body);
   background-color: var(--bg-color);
@@ -679,6 +707,29 @@ nav.scrolled {
   font-size: 0.85rem;
   color: var(--text-secondary);
   font-weight: 500;
+  line-height: 1.6;
+}
+
+.stat-label strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-top: 0.15rem;
+}
+
+.stat-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
 }
 
 /* ============================================
@@ -1014,6 +1065,53 @@ nav.scrolled {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+/* Project Action Buttons */
+.project-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.project-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: var(--font-heading);
+  text-decoration: none;
+  transition: var(--transition);
+  cursor: pointer;
+  border: 1px solid transparent;
+  letter-spacing: 0.2px;
+}
+
+.project-btn--primary {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+  color: #fff;
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+.project-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--accent-secondary-glow);
+}
+
+.project-btn--outline {
+  background: transparent;
+  border-color: var(--glass-border);
+  color: var(--text-secondary);
+}
+.project-btn--outline:hover {
+  border-color: var(--accent-color);
+  color: var(--text-primary);
+  background: rgba(99,102,241,0.08);
+  transform: translateY(-2px);
 }
 
 /* ============================================
@@ -1343,4 +1441,36 @@ footer {
   .badges-grid { grid-template-columns: repeat(3, 1fr); }
   .about-highlights { grid-template-columns: 1fr; }
   .contact-form { padding: 1.5rem; }
+}
+
+/* ============================================
+   PROJECT PRICE BADGE
+   ============================================ */
+.project-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.75rem 0 0.6rem;
+  padding: 0.45rem 1rem;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(236, 72, 153, 0.12));
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #a5b4fc;
+  letter-spacing: 0.01em;
+  transition: var(--transition);
+}
+
+.project-price i {
+  font-size: 1rem;
+  color: var(--accent-color);
+}
+
+.project-card:hover .project-price {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(236, 72, 153, 0.2));
+  border-color: rgba(99, 102, 241, 0.6);
+  color: #c7d2fe;
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.25);
 }

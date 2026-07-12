@@ -47,11 +47,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const typedEl = document.getElementById('typed-text');
   if (typedEl) {
     const roles = [
-      'Frontend Developer',
-      'UI/UX Enthusiast',
-      'JavaScript Engineer',
-      'Web Designer',
-      'Problem Solver',
+      'Jasa Pembuatan Website',
+      'Joki Tugas Kuliah Web',
+      'Landing Page Profesional',
+      'Toko Online & E-Commerce',
+      'Solusi Digital Terpercaya',
     ];
     let roleIdx = 0;
     let charIdx = 0;
@@ -160,52 +160,43 @@ document.addEventListener('DOMContentLoaded', () => {
     .from('.hero-3d-character', { x: 80, opacity: 0, duration: 1.2, ease: 'power2.out' }, 0.5);
 
   // ============================================================
-  // 6. SCROLL FADE-UP ANIMATIONS
+  // 6. SCROLL REVEAL ANIMATIONS (IntersectionObserver — no conflict)
   // ============================================================
-  const fadeEls = document.querySelectorAll('.fade-up');
-  fadeEls.forEach((el) => {
-    // Skip if already handled in hero timeline
-    if (el.closest('.hero')) return;
+  // Elements that should smoothly fade-up on scroll
+  // We use IntersectionObserver + CSS transitions so GSAP doesn't clash
+  const revealEls = document.querySelectorAll(
+    '.fade-up:not(.hero .fade-up), .project-card, .tech-badge, .timeline-item'
+  );
 
-    gsap.from(el, {
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 88%',
-        toggleActions: 'play none none reverse',
-      },
-      y: 50,
-      opacity: 0,
-      duration: 0.85,
-      ease: 'power3.out',
-    });
+  revealEls.forEach((el) => {
+    // Mark as hidden initially (CSS will hide them)
+    el.classList.add('reveal-hidden');
   });
 
-  // Project Cards Stagger
-  gsap.from('.project-card', {
-    scrollTrigger: {
-      trigger: '.project-grid',
-      start: 'top 85%',
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          // Slight delay for stagger effect on grouped elements
+          const siblings = Array.from(
+            entry.target.parentElement?.children || []
+          ).filter((c) => c.classList.contains('reveal-hidden'));
+          const idx = siblings.indexOf(entry.target);
+          const delay = idx >= 0 ? idx * 80 : 0;
+
+          setTimeout(() => {
+            entry.target.classList.remove('reveal-hidden');
+            entry.target.classList.add('revealed');
+          }, delay);
+
+          revealObserver.unobserve(entry.target);
+        }
+      });
     },
-    opacity: 0,
-    y: 40,
-    duration: 0.6,
-    stagger: 0.15,
-    ease: 'power2.out',
-  });
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
 
-  // Tech Badges Stagger
-  gsap.from('.tech-badge', {
-    scrollTrigger: {
-      trigger: '.badges-grid',
-      start: 'top 85%',
-    },
-    opacity: 0,
-    scale: 0.8,
-    y: 20,
-    duration: 0.5,
-    stagger: 0.05,
-    ease: 'back.out(1.5)',
-  });
+  revealEls.forEach((el) => revealObserver.observe(el));
 
   // ============================================================
   // 7. SKILL BARS ANIMATION
@@ -259,36 +250,76 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ============================================================
-  // 9. CONTACT FORM
+  // 9. CONTACT FORM → WHATSAPP REDIRECT
   // ============================================================
   const contactForm = document.getElementById('contact-form');
   const formSuccess = document.getElementById('form-success');
   const submitBtn = document.getElementById('form-submit');
 
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+  // Nomor WhatsApp Webra Joki (format internasional tanpa + atau 0)
+  const WA_NUMBER = '6285136260828'; // Ganti dengan nomor WA aktif
+
+  if (submitBtn) {
+    submitBtn.addEventListener('click', () => {
       const name = document.getElementById('form-name').value.trim();
       const email = document.getElementById('form-email').value.trim();
+      const subject = document.getElementById('form-subject').value.trim();
       const message = document.getElementById('form-message').value.trim();
 
-      if (!name || !email || !message) return;
+      // Validasi field wajib
+      if (!name) {
+        document.getElementById('form-name').focus();
+        document.getElementById('form-name').style.borderColor = 'var(--accent-secondary)';
+        return;
+      }
+      if (!email) {
+        document.getElementById('form-email').focus();
+        document.getElementById('form-email').style.borderColor = 'var(--accent-secondary)';
+        return;
+      }
+      if (!message) {
+        document.getElementById('form-message').focus();
+        document.getElementById('form-message').style.borderColor = 'var(--accent-secondary)';
+        return;
+      }
 
-      // Simulate sending
+      // Reset border warna jika valid
+      ['form-name', 'form-email', 'form-message'].forEach(id => {
+        document.getElementById(id).style.borderColor = '';
+      });
+
+      // Susun pesan otomatis
+      const waMessage =
+        `Halo Webra Joki! 👋\n\n` +
+        `Saya ingin memesan layanan dari website Anda.\n\n` +
+        `📋 *DATA PEMESANAN*\n` +
+        `━━━━━━━━━━━━━━━━━\n` +
+        `👤 *Nama*: ${name}\n` +
+        `📧 *Email*: ${email}\n` +
+        `🛠️ *Jenis Layanan*: ${subject || 'Belum disebutkan'}\n` +
+        `📝 *Detail Kebutuhan*:\n${message}\n\n` +
+        `Mohon konfirmasinya, terima kasih! 🙏`;
+
+      // Encode & buka WhatsApp
+      const encoded = encodeURIComponent(waMessage);
+      const waURL = `https://wa.me/${WA_NUMBER}?text=${encoded}`;
+
+      // Tampilkan feedback sukses sementara
       const btnSpan = submitBtn.querySelector('span');
       const btnIcon = submitBtn.querySelector('i');
-      btnSpan.textContent = 'Mengirim...';
+      btnSpan.textContent = 'Membuka WhatsApp...';
       btnIcon.className = 'ph ph-circle-notch';
       submitBtn.disabled = true;
 
       setTimeout(() => {
-        btnSpan.textContent = 'Kirim Pesan';
-        btnIcon.className = 'ph ph-paper-plane-tilt';
+        btnSpan.textContent = 'Pesan via WhatsApp';
+        btnIcon.className = 'ph ph-whatsapp-logo';
         submitBtn.disabled = false;
         formSuccess.style.display = 'flex';
         contactForm.reset();
-        setTimeout(() => (formSuccess.style.display = 'none'), 5000);
-      }, 1800);
+        setTimeout(() => (formSuccess.style.display = 'none'), 6000);
+        window.open(waURL, '_blank');
+      }, 800);
     });
   }
 
@@ -315,27 +346,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Timeline items
-  gsap.utils.toArray('.timeline-item').forEach((item, i) => {
-    gsap.from(item, {
-      scrollTrigger: { trigger: item, start: 'top 85%' },
-      x: -40,
-      opacity: 0,
-      duration: 0.7,
-      delay: i * 0.1,
-      ease: 'power2.out',
-    });
-  });
-
-  // Stat Cards
-  gsap.utils.toArray('.stat-card').forEach((card, i) => {
-    gsap.from(card, {
-      scrollTrigger: { trigger: card, start: 'top 88%' },
-      y: 30,
-      opacity: 0,
-      duration: 0.6,
-      delay: i * 0.1,
-      ease: 'back.out(1.5)',
-    });
-  });
+  // Stat Cards (handled by IntersectionObserver above — no GSAP duplicate needed)
 });
