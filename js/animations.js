@@ -222,6 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const statNumbers = document.querySelectorAll('.stat-number');
   statNumbers.forEach((el) => {
     const target = parseInt(el.getAttribute('data-target'), 10);
+    const suffix = el.getAttribute('data-suffix') || '';
     let started = false;
 
     ScrollTrigger.create({
@@ -240,9 +241,9 @@ document.addEventListener('DOMContentLoaded', () => {
           // Ease out cubic
           const eased = 1 - Math.pow(1 - progress, 3);
           const current = Math.round(eased * target);
-          el.textContent = current + (target >= 100 ? '+' : target < 5 ? '' : '+');
+          el.textContent = current + suffix;
           if (progress < 1) requestAnimationFrame(updateCount);
-          else el.textContent = target + (target >= 10 ? '+' : '');
+          else el.textContent = target + suffix;
         };
         requestAnimationFrame(updateCount);
       },
@@ -263,7 +264,8 @@ document.addEventListener('DOMContentLoaded', () => {
     submitBtn.addEventListener('click', () => {
       const name = document.getElementById('form-name').value.trim();
       const email = document.getElementById('form-email').value.trim();
-      const subject = document.getElementById('form-subject').value.trim();
+      const subject = document.getElementById('form-subject').value;
+      const budget = document.getElementById('form-budget').value;
       const message = document.getElementById('form-message').value.trim();
 
       // Validasi field wajib
@@ -277,6 +279,16 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('form-email').style.borderColor = 'var(--accent-secondary)';
         return;
       }
+      if (!subject) {
+        document.getElementById('form-subject').focus();
+        document.getElementById('form-subject').style.borderColor = 'var(--accent-secondary)';
+        return;
+      }
+      if (!budget) {
+        document.getElementById('form-budget').focus();
+        document.getElementById('form-budget').style.borderColor = 'var(--accent-secondary)';
+        return;
+      }
       if (!message) {
         document.getElementById('form-message').focus();
         document.getElementById('form-message').style.borderColor = 'var(--accent-secondary)';
@@ -284,21 +296,22 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Reset border warna jika valid
-      ['form-name', 'form-email', 'form-message'].forEach(id => {
+      ['form-name', 'form-email', 'form-subject', 'form-budget', 'form-message'].forEach(id => {
         document.getElementById(id).style.borderColor = '';
       });
 
       // Susun pesan otomatis
       const waMessage =
         `Halo Webra Joki! 👋\n\n` +
-        `Saya ingin memesan layanan dari website Anda.\n\n` +
-        `📋 *DATA PEMESANAN*\n` +
+        `Saya tertarik memesan layanan/jasa dari website Anda.\n\n` +
+        `📋 *PROJECT BRIEF PEMESANAN*\n` +
         `━━━━━━━━━━━━━━━━━\n` +
         `👤 *Nama*: ${name}\n` +
         `📧 *Email*: ${email}\n` +
-        `🛠️ *Jenis Layanan*: ${subject || 'Belum disebutkan'}\n` +
-        `📝 *Detail Kebutuhan*:\n${message}\n\n` +
-        `Mohon konfirmasinya, terima kasih! 🙏`;
+        `🛠️ *Paket Layanan*: ${subject}\n` +
+        `💰 *Estimasi Budget*: ${budget}\n` +
+        `📝 *Detail Kebutuhan & Spesifikasi*:\n${message}\n\n` +
+        `Mohon ditinjau dan segera hubungi saya kembali, terima kasih! 🙏`;
 
       // Encode & buka WhatsApp
       const encoded = encodeURIComponent(waMessage);
@@ -320,6 +333,29 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => (formSuccess.style.display = 'none'), 6000);
         window.open(waURL, '_blank');
       }, 800);
+    });
+  }
+
+  // ============================================================
+  // SERVICE PACKAGE BUTTONS → AUTO SELECT
+  // ============================================================
+  const serviceButtons = document.querySelectorAll('.service-btn');
+  const formSubjectSelect = document.getElementById('form-subject');
+
+  if (serviceButtons.length > 0 && formSubjectSelect) {
+    serviceButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const packageName = btn.getAttribute('data-package');
+        if (packageName) {
+          // Find matching option and select it
+          for (let option of formSubjectSelect.options) {
+            if (option.value.includes(packageName)) {
+              formSubjectSelect.value = option.value;
+              break;
+            }
+          }
+        }
+      });
     });
   }
 
@@ -347,4 +383,107 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Stat Cards (handled by IntersectionObserver above — no GSAP duplicate needed)
+
+  // ============================================================
+  // 11. MARKETPLACE CATEGORY FILTER
+  // ============================================================
+  const filterBtns = document.querySelectorAll('.market-filter-btn');
+  const marketCards = document.querySelectorAll('.market-card');
+
+  if (filterBtns.length > 0 && marketCards.length > 0) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        // Remove active from all
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        // Add active to current
+        btn.classList.add('active');
+
+        const filterValue = btn.getAttribute('data-filter');
+
+        marketCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (filterValue === 'all' || category === filterValue) {
+            card.style.display = 'flex';
+            // Trigger a small GSAP animation to make it smooth
+            gsap.fromTo(card, 
+              { opacity: 0, y: 15 },
+              { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }
+            );
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+
+      // Hover effect on filter buttons for custom cursor
+      btn.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      btn.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+  }
+
+  // ============================================================
+  // 12. FAQ ACCORDION TOGGLE
+  // ============================================================
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  if (faqItems.length > 0) {
+    faqItems.forEach((item) => {
+      const question = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+
+      if (question && answer) {
+        question.addEventListener('click', () => {
+          const isActive = item.classList.contains('active');
+
+          // Close all other items first
+          faqItems.forEach((otherItem) => {
+            if (otherItem !== item && otherItem.classList.contains('active')) {
+              otherItem.classList.remove('active');
+              otherItem.querySelector('.faq-answer').style.maxHeight = '0';
+            }
+          });
+
+          // Toggle current item
+          if (isActive) {
+            item.classList.remove('active');
+            answer.style.maxHeight = '0';
+          } else {
+            item.classList.add('active');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+          }
+        });
+
+        // Hover effect for FAQ questions for custom cursor
+        question.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+        question.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+      }
+    });
+  }
+
+  // ============================================================
+  // 13. MARKETPLACE BUY BUTTON → WHATSAPP REDIRECT (JASA PEMBUATAN)
+  // ============================================================
+  const buyButtons = document.querySelectorAll('.market-buy-btn');
+  if (buyButtons.length > 0) {
+    buyButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const productName = btn.getAttribute('data-product');
+        const waMessage =
+          `Halo Webra Joki! 👋\n\n` +
+          `Saya tertarik memesan jasa pembuatan kustom dari Katalog Anda.\n\n` +
+          `📦 *JASA YANG INGIN DIPESAN*\n` +
+          `━━━━━━━━━━━━━━━━━\n` +
+          `🛠️ *Layanan*: ${productName}\n\n` +
+          `Mohon info langkah selanjutnya dan estimasi pengerjaan. Terima kasih! 🙏`;
+
+        const encoded = encodeURIComponent(waMessage);
+        const waURL = `https://wa.me/${WA_NUMBER}?text=${encoded}`;
+        window.open(waURL, '_blank');
+      });
+
+      // Hover effect for buy buttons for custom cursor
+      btn.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      btn.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+  }
 });

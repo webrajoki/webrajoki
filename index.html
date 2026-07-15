@@ -41,14 +41,25 @@
   <!-- Navigation -->
   <nav id="main-nav">
     <div class="nav-container">
-      <a href="#home" class="logo">
-        <span class="logo-bracket">&lt;</span>WEBRA JOKI<span class="logo-bracket">/&gt;</span>
+      <a href="#home" class="logo-container">
+        <div class="logo-wrapper">
+          <img src="assets/logo.png" alt="Webra Joki" class="logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg class="logo-svg-fallback" viewBox="0 0 100 100"
+            style="display: none; width: 32px; height: 32px; fill: none; stroke: var(--accent-color); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round;">
+            <polyline points="30 20 10 50 30 80"></polyline>
+            <polyline points="70 20 90 50 70 80"></polyline>
+            <line x1="60" y1="15" x2="40" y2="85" stroke="var(--accent-secondary)"></line>
+          </svg>
+        </div>
+        <span class="logo-text">WEBRA <span class="gradient-text">JOKI</span></span>
       </a>
       <ul class="nav-links" id="nav-links">
         <li><a href="#about" id="nav-about">Tentang Kami</a></li>
         <li><a href="#skills" id="nav-skills">Layanan</a></li>
+        <li><a href="#marketplace" id="nav-marketplace">Marketplace</a></li>
         <li><a href="#experience" id="nav-experience">Keunggulan</a></li>
-        <li><a href="#projects" id="nav-projects">Portofolio</a></li>
+        <li><a href="#faq" id="nav-faq">FAQ</a></li>
         <li><a href="#contact" id="nav-contact">Order Sekarang</a></li>
       </ul>
       <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
@@ -62,26 +73,26 @@
     <div class="container hero-inner">
       <div class="hero-content">
         <div class="hero-badge fade-up">
-          <span class="badge-dot"></span> Buka Order — Siap Kerjakan Proyekmu!
+          <span class="badge-dot"></span> Buka Order — Solusi Jasa IT & Web Terpercaya!
         </div>
         <h1 class="fade-up">
-          Selamat Datang di <span class="gradient-text">Webra Joki</span>
+          Wujudkan Website & Sistem Impian Anda Bersama <span class="gradient-text">Webra Joki</span>
         </h1>
         <div class="typed-wrapper fade-up">
-          <span class="typed-prefix">Kami adalah </span>
+          <span class="typed-prefix">Penyedia </span>
           <span id="typed-text" class="typed-dynamic"></span>
           <span class="typed-cursor">|</span>
         </div>
         <p class="fade-up hero-desc">
-          Platform jasa pembuatan website dan joki tugas berbasis web terpercaya. Kami menghadirkan
-          solusi digital profesional, cepat, dan terjangkau — dari landing page hingga sistem web lengkap.
+          Platform profesional penyedia jasa pembuatan website bisnis, landing page premium, sistem manajemen kustom,
+          dan bimbingan pengerjaan tugas/proyek IT mahasiswa dengan jaminan selesai, cepat, dan terpercaya.
         </p>
         <div class="hero-btns fade-up">
-          <a href="#projects" class="btn btn-primary" id="btn-lihat-karya">
-            <i class="ph ph-briefcase"></i> Lihat Portofolio
+          <a href="#services" class="btn btn-primary" id="btn-lihat-layanan">
+            <i class="ph ph-shapes"></i> Paket Layanan
           </a>
-          <a href="#contact" class="btn btn-outline" id="btn-hubungi">
-            <i class="ph ph-paper-plane-tilt"></i> Order Sekarang
+          <a href="#marketplace" class="btn btn-outline" id="btn-lihat-market">
+            <i class="ph ph-shopping-bag"></i> Beli Source Code
           </a>
         </div>
         <div class="hero-socials fade-up">
@@ -157,105 +168,356 @@
           </div>
         </div>
 
-        <!-- Value Props -->
+        <!-- Value Props & Stats Counter -->
         <div class="about-stats fade-up">
           <div class="stat-card glass-panel">
-            <div class="stat-icon"><i class="ph ph-tag"></i></div>
-            <div class="stat-label">Harga Mulai<br><strong>Rp 200.000</strong></div>
+            <div class="stat-icon"><i class="ph ph-briefcase" style="color: var(--accent-color);"></i></div>
+            <div class="stat-number-wrap"
+              style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 800; color: var(--text-primary);">
+              <span class="stat-number" data-target="99" data-suffix="+">0</span>
+            </div>
+            <div class="stat-label" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem;">Proyek
+              Selesai</div>
           </div>
           <div class="stat-card glass-panel">
-            <div class="stat-icon"><i class="ph ph-arrow-counter-clockwise"></i></div>
-            <div class="stat-label">Revisi<br><strong>Gratis</strong></div>
+            <div class="stat-icon"><i class="ph ph-users" style="color: var(--accent-secondary);"></i></div>
+            <div class="stat-number-wrap"
+              style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 800; color: var(--text-primary);">
+              <span class="stat-number" data-target="59" data-suffix="+">0</span>
+            </div>
+            <div class="stat-label" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem;">Klien
+              Aktif</div>
           </div>
           <div class="stat-card glass-panel">
-            <div class="stat-icon"><i class="ph ph-shield-check"></i></div>
-            <div class="stat-label">Garansi<br><strong>Selesai</strong></div>
+            <div class="stat-icon"><i class="ph ph-heart" style="color: var(--accent-tertiary);"></i></div>
+            <div class="stat-number-wrap"
+              style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 800; color: var(--text-primary);">
+              <span class="stat-number" data-target="98" data-suffix="%">0</span>
+            </div>
+            <div class="stat-label" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem;">
+              Kepuasan Klien</div>
           </div>
           <div class="stat-card glass-panel">
-            <div class="stat-icon"><i class="ph ph-chat-circle-dots"></i></div>
-            <div class="stat-label">Konsultasi<br><strong>Gratis</strong></div>
+            <div class="stat-icon"><i class="ph ph-headset" style="color: #10b981;"></i></div>
+            <div class="stat-number-wrap"
+              style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 800; color: var(--text-primary);">
+              <span class="stat-number" data-target="24" data-suffix="/7">0</span>
+            </div>
+            <div class="stat-label" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem;">Jam
+              Support</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Skills Section -->
+  <!-- Services Section -->
   <section class="section-padding" id="skills">
     <div class="container">
       <div class="section-header fade-up">
-        <span class="section-label">Layanan Kami</span>
-        <h2>Apa yang Kami <span class="gradient-text">Tawarkan</span></h2>
+        <span class="section-label">Layanan Jasa</span>
+        <h2>Paket Jasa & <span class="gradient-text">Solusi Web Kami</span></h2>
         <div class="section-divider"></div>
+        <p class="section-subtitle" style="margin-top: 1rem; color: var(--text-secondary);">Pilih paket layanan
+          profesional yang sesuai dengan kebutuhan tugas kuliah maupun bisnis Anda</p>
       </div>
 
-      <div class="skills-layout">
-        <!-- Skill Bars -->
-        <div class="skill-bars fade-up">
-          <h3 class="skills-category-title">Jenis Layanan</h3>
-          <div class="skill-item">
-            <div class="skill-label">
-              <span>Landing Page / Company Profile</span>
-              <span class="skill-percent">⭐ Terlaris</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="95"></div>
+      <div class="services-grid">
+        <!-- Package 1: Landing Page -->
+        <div class="service-card glass-panel fade-up">
+          <div class="service-icon-wrap bg-blue-glow">
+            <i class="ph ph-layout"></i>
+          </div>
+          <h3 class="service-title">Landing Page / Company Profile</h3>
+          <p class="service-desc">Website satu halaman responsif, interaktif, dan SEO-friendly untuk mempromosikan
+            bisnis, UMKM, maupun portofolio personal Anda secara digital.</p>
+          <div class="service-price-wrap">
+            <span class="price-prefix">Mulai dari</span>
+            <span class="price-val">Rp 300.000</span>
+          </div>
+          <ul class="service-features-list">
+            <li><i class="ph ph-check"></i> Desain Responsif & Modern</li>
+            <li><i class="ph ph-check"></i> Integrasi Chat WhatsApp</li>
+            <li><i class="ph ph-check"></i> Animasi Halus & Interaktif</li>
+            <li><i class="ph ph-check"></i> Domain & Hosting (Opsional)</li>
+            <li><i class="ph ph-check"></i> Revisi Sampai Puas</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-full service-btn" data-package="Landing Page">Pesan Sekarang</a>
+        </div>
+
+        <!-- Package 2: Joki Tugas IT -->
+        <div class="service-card glass-panel fade-up featured-service">
+          <div class="service-badge-featured">Terpopuler</div>
+          <div class="service-icon-wrap bg-pink-glow">
+            <i class="ph ph-graduation-cap"></i>
+          </div>
+          <h3 class="service-title">Joki Tugas / Proyek Kuliah IT</h3>
+          <p class="service-desc">Bantuan pengerjaan tugas kuliah berbasis web (HTML/CSS/JS, PHP, React, Node.js) dan
+            proyek akhir mahasiswa IT dengan bimbingan demo program.</p>
+          <div class="service-price-wrap">
+            <span class="price-prefix">Mulai dari</span>
+            <span class="price-val">Rp 79.000</span>
+          </div>
+          <ul class="service-features-list">
+            <li><i class="ph ph-check"></i> Pengerjaan Sangat Cepat (1-3 hari)</li>
+            <li><i class="ph ph-check"></i> Penulisan Kode Rapi & Bersih</li>
+            <li><i class="ph ph-check"></i> Bimbingan Penjelasan Source Code</li>
+            <li><i class="ph ph-check"></i> Garansi Bebas Error & Bug</li>
+            <li><i class="ph ph-check"></i> Laporan Dokumentasi (Opsional)</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary btn-full service-btn" data-package="Joki Tugas Kuliah IT">Pesan
+            Sekarang</a>
+        </div>
+
+        <!-- Package 3: Toko Online -->
+        <div class="service-card glass-panel fade-up">
+          <div class="service-icon-wrap bg-cyan-glow">
+            <i class="ph ph-shopping-cart"></i>
+          </div>
+          <h3 class="service-title">Toko Online / E-Commerce</h3>
+          <p class="service-desc">Website penjualan online lengkap dengan panel administrator, manajemen produk, sistem
+            keranjang, payment gateway, dan ongkir otomatis.</p>
+          <div class="service-price-wrap">
+            <span class="price-prefix">Mulai dari</span>
+            <span class="price-val">Rp 1.500.000</span>
+          </div>
+          <ul class="service-features-list">
+            <li><i class="ph ph-check"></i> Panel Kelola Produk & Pesanan</li>
+            <li><i class="ph ph-check"></i> Integrasi E-Wallet & Transfer Bank</li>
+            <li><i class="ph ph-check"></i> Cek Ongkir Otomatis (RajaOngkir)</li>
+            <li><i class="ph ph-check"></i> Laporan Keuangan Penjualan</li>
+            <li><i class="ph ph-check"></i> Pelatihan Penggunaan Web</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-full service-btn" data-package="Toko Online / E-Commerce">Pesan
+            Sekarang</a>
+        </div>
+
+        <!-- Package 4: Custom Web Apps -->
+        <div class="service-card glass-panel fade-up">
+          <div class="service-icon-wrap bg-green-glow">
+            <i class="ph ph-database"></i>
+          </div>
+          <h3 class="service-title">Sistem Informasi / Custom CRUD</h3>
+          <p class="service-desc">Aplikasi berbasis web kustom untuk kebutuhan khusus seperti sistem manajemen
+            inventaris, kasir POS, absensi karyawan, atau kuesioner.</p>
+          <div class="service-price-wrap">
+            <span class="price-prefix">Mulai dari</span>
+            <span class="price-val">Rp 800.000</span>
+          </div>
+          <ul class="service-features-list">
+            <li><i class="ph ph-check"></i> Database MySQL Terstruktur</li>
+            <li><i class="ph ph-check"></i> Hak Akses Multi-User (Level User)</li>
+            <li><i class="ph ph-check"></i> Dashboard Analisis Data & Grafik</li>
+            <li><i class="ph ph-check"></i> Ekspor Laporan PDF, Excel, & CSV</li>
+            <li><i class="ph ph-check"></i> Garansi Pemeliharaan Bug 1 Bulan</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-full service-btn" data-package="Sistem Informasi Custom">Pesan
+            Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marketplace Section -->
+  <section class="section-padding" id="marketplace">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-label">Layanan Pembuatan</span>
+        <h2>Katalog Kustomisasi <span class="gradient-text">Web & Aplikasi</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" style="margin-top: 1rem; color: var(--text-secondary);">Kami melayani jasa pembuatan berbagai jenis website dan aplikasi kustom yang siap dikembangkan sesuai kebutuhan spesifik Anda</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="market-filter-wrap fade-up">
+        <button class="market-filter-btn active" data-filter="all">Semua</button>
+        <button class="market-filter-btn" data-filter="web">Web App</button>
+        <button class="market-filter-btn" data-filter="mobile">Mobile App</button>
+      </div>
+
+      <!-- Marketplace Cards Grid -->
+      <div class="market-grid">
+        <!-- Item 1: Flutter + MySQL CRUD -->
+        <div class="market-card glass-panel fade-up" data-category="mobile">
+          <div class="market-img-wrap">
+            <span class="market-badge badge-blue">Bestseller</span>
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80"
+              alt="Aplikasi Login + CRUD (Flutter)" class="market-img">
+            <div class="market-tech-overlay">
+              <span>Flutter</span>
+              <span>MySQL</span>
+              <span>REST API</span>
             </div>
           </div>
-          <div class="skill-item">
-            <div class="skill-label">
-              <span>Joki Tugas / Proyek Kuliah</span>
-              <span class="skill-percent">⚡ Cepat</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="90"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label">
-              <span>Toko Online / E-Commerce</span>
-              <span class="skill-percent">🛒 Populer</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="85"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label">
-              <span>Sistem Manajemen (CRUD)</span>
-              <span class="skill-percent">💻 Custom</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="80"></div>
-            </div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label">
-              <span>Redesign & Optimasi Website</span>
-              <span class="skill-percent">🎨 Pro</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="88"></div>
+          <div class="market-info">
+            <h3 class="market-title">Jasa Pembuatan Aplikasi Mobile (Flutter)</h3>
+            <p class="market-desc">Layanan pembuatan aplikasi Android/iOS dengan integrasi database MySQL dan REST API kustom.</p>
+            <div class="market-footer">
+              <div class="market-price">Rp 200.000</div>
+              <button class="market-buy-btn" data-product="Jasa Pembuatan Aplikasi Mobile (Flutter)"><i
+                  class="ph ph-shopping-cart-simple"></i> Pesan Jasa</button>
             </div>
           </div>
         </div>
 
-        <!-- Tech Badges -->
-        <div class="tech-badges fade-up">
-          <h3 class="skills-category-title">Teknologi yang Kami Kuasai</h3>
-          <div class="badges-grid">
-            <div class="tech-badge" id="badge-html"><i class="ph ph-code"></i><span>HTML5</span></div>
-            <div class="tech-badge" id="badge-css"><i class="ph ph-paint-brush"></i><span>CSS3</span></div>
-            <div class="tech-badge" id="badge-js"><i class="ph ph-lightning"></i><span>JavaScript</span></div>
-            <div class="tech-badge" id="badge-react"><i class="ph ph-atom"></i><span>React</span></div>
-            <div class="tech-badge" id="badge-php"><i class="ph ph-database"></i><span>PHP</span></div>
-            <div class="tech-badge" id="badge-mysql"><i class="ph ph-cylinder"></i><span>MySQL</span></div>
-            <div class="tech-badge" id="badge-git"><i class="ph ph-git-branch"></i><span>Git</span></div>
-            <div class="tech-badge" id="badge-figma"><i class="ph ph-figma-logo"></i><span>Figma</span></div>
-            <div class="tech-badge" id="badge-tailwind"><i class="ph ph-wind"></i><span>Tailwind</span></div>
-            <div class="tech-badge" id="badge-bootstrap"><i class="ph ph-layout"></i><span>Bootstrap</span></div>
-            <div class="tech-badge" id="badge-gsap"><i class="ph ph-sparkle"></i><span>GSAP</span></div>
-            <div class="tech-badge" id="badge-threejs"><i class="ph ph-cube"></i><span>Three.js</span></div>
+        <!-- Item 2: HTML, CSS, JS Web -->
+        <div class="market-card glass-panel fade-up" data-category="web">
+          <div class="market-img-wrap">
+            <span class="market-badge badge-green">Dasar</span>
+            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80" alt="Website HTML, CSS, JS"
+              class="market-img">
+            <div class="market-tech-overlay">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>Vanilla JS</span>
+            </div>
+          </div>
+          <div class="market-info">
+            <h3 class="market-title">Jasa Pembuatan Web Portofolio & Personal</h3>
+            <p class="market-desc">Pembuatan website portofolio interaktif dan responsif menggunakan HTML, CSS, dan JS murni.</p>
+            <div class="market-footer">
+              <div class="market-price">Rp 79.000</div>
+              <button class="market-buy-btn" data-product="Jasa Pembuatan Web Portofolio"><i
+                  class="ph ph-shopping-cart-simple"></i> Pesan Jasa</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3: Template Landing Page Corporate/Startup -->
+        <div class="market-card glass-panel fade-up" data-category="web">
+          <div class="market-img-wrap">
+            <span class="market-badge badge-blue">Bisnis</span>
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80"
+              alt="Template Landing Page Corporate" class="market-img">
+            <div class="market-tech-overlay">
+              <span>HTML5</span>
+              <span>Tailwind</span>
+              <span>GSAP</span>
+            </div>
+          </div>
+          <div class="market-info">
+            <h3 class="market-title">Jasa Pembuatan Landing Page Bisnis</h3>
+            <p class="market-desc">Pembuatan landing page bisnis premium responsif lengkap dengan animasi modern, form kontak, dan optimasi SEO.</p>
+            <div class="market-footer">
+              <div class="market-price">Rp 300.000</div>
+              <button class="market-buy-btn" data-product="Jasa Pembuatan Landing Page Bisnis"><i
+                  class="ph ph-shopping-cart-simple"></i> Pesan Jasa</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4: Template E-Commerce Laravel -->
+        <div class="market-card glass-panel fade-up" data-category="web">
+          <div class="market-img-wrap">
+            <span class="market-badge badge-pink">Premium</span>
+            <img src="https://images.unsplash.com/photo-1557821552-17105176677c?w=600&q=80"
+              alt="Template E-Commerce Laravel" class="market-img">
+            <div class="market-tech-overlay">
+              <span>Laravel</span>
+              <span>MySQL</span>
+              <span>Bootstrap</span>
+            </div>
+          </div>
+          <div class="market-info">
+            <h3 class="market-title">Jasa Pembuatan Toko Online / E-Commerce</h3>
+            <p class="market-desc">Pembuatan website toko online lengkap dengan manajemen produk, keranjang belanja, admin panel, dan checkout WhatsApp.</p>
+            <div class="market-footer">
+              <div class="market-price">Rp 1.500.000</div>
+              <button class="market-buy-btn" data-product="Jasa Pembuatan Toko Online / E-Commerce"><i
+                  class="ph ph-shopping-cart-simple"></i> Pesan Jasa</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5: HTML, CSS, PHP Web -->
+        <div class="market-card glass-panel fade-up" data-category="web">
+          <div class="market-img-wrap">
+            <span class="market-badge badge-green">Dasar</span>
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80" alt="Website HTML, CSS, PHP"
+              class="market-img">
+            <div class="market-tech-overlay">
+              <span>PHP</span>
+              <span>MySQL</span>
+              <span>Bootstrap</span>
+            </div>
+          </div>
+          <div class="market-info">
+            <h3 class="market-title">Jasa Pembuatan Web Database (PHP & MySQL)</h3>
+            <p class="market-desc">Layanan pembuatan website dinamis berbasis PHP dengan kelola database CRUD terstruktur.</p>
+            <div class="market-footer">
+              <div class="market-price">Rp 99.000</div>
+              <button class="market-buy-btn" data-product="Jasa Pembuatan Web PHP & MySQL"><i
+                  class="ph ph-shopping-cart-simple"></i> Pesan Jasa</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6: React Native + MySQL CRUD -->
+        <div class="market-card glass-panel fade-up" data-category="mobile">
+          <div class="market-img-wrap">
+            <span class="market-badge badge-blue">Bestseller</span>
+            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&q=80" alt="Aplikasi React Native"
+              class="market-img">
+            <div class="market-tech-overlay">
+              <span>React Native</span>
+              <span>MySQL</span>
+              <span>API Gateway</span>
+            </div>
+          </div>
+          <div class="market-info">
+            <h3 class="market-title">Jasa Pembuatan Aplikasi Lintas Platform</h3>
+            <p class="market-desc">Pembuatan aplikasi Android & iOS handal menggunakan framework React Native.</p>
+            <div class="market-footer">
+              <div class="market-price">Rp 350.000</div>
+              <button class="market-buy-btn" data-product="Jasa Pembuatan Aplikasi React Native"><i
+                  class="ph ph-shopping-cart-simple"></i> Pesan Jasa</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 7: Template Portal Berita PHP -->
+        <div class="market-card glass-panel fade-up" data-category="web">
+          <div class="market-img-wrap">
+            <span class="market-badge badge-cyan">Bisnis</span>
+            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80"
+              alt="Template Portal Berita" class="market-img">
+            <div class="market-tech-overlay">
+              <span>PHP</span>
+              <span>MySQL</span>
+              <span>AdminLTE</span>
+            </div>
+          </div>
+          <div class="market-info">
+            <h3 class="market-title">Jasa Pembuatan Portal Berita & Blog</h3>
+            <p class="market-desc">Website berita/blog dinamis lengkap dengan admin panel manajemen berita, sistem kategori, dan kelola komentar.</p>
+            <div class="market-footer">
+              <div class="market-price">Rp 800.000</div>
+              <button class="market-buy-btn" data-product="Jasa Pembuatan Portal Berita"><i
+                  class="ph ph-shopping-cart-simple"></i> Pesan Jasa</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 9: POS Desktop NextJS Electron -->
+        <div class="market-card glass-panel fade-up" data-category="web">
+          <div class="market-img-wrap">
+            <span class="market-badge badge-cyan">Desktop</span>
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80" alt="Aplikasi POS Desktop"
+              class="market-img">
+            <div class="market-tech-overlay">
+              <span>Next.js</span>
+              <span>Electron</span>
+              <span>SQLite</span>
+            </div>
+          </div>
+          <div class="market-info">
+            <h3 class="market-title">Jasa Pembuatan Aplikasi Kasir POS Desktop</h3>
+            <p class="market-desc">Pembuatan sistem kasir desktop modern dengan Next.js dan Electron dengan database lokal SQLite.</p>
+            <div class="market-footer">
+              <div class="market-price">Rp 500.000</div>
+              <button class="market-buy-btn" data-product="Jasa Pembuatan Aplikasi Kasir POS Desktop"><i
+                  class="ph ph-shopping-cart-simple"></i> Pesan Jasa</button>
+            </div>
           </div>
         </div>
       </div>
@@ -323,82 +585,269 @@
     </div>
   </section>
 
-  <!-- Projects Section -->
-  <section class="section-padding" id="projects">
+
+
+  <!-- Testimonials Section -->
+  <section class="section-padding" id="testimonials">
     <div class="container">
       <div class="section-header fade-up">
-        <span class="section-label">Portofolio</span>
-        <h2>Hasil Karya <span class="gradient-text">Terbaik Kami</span></h2>
+        <span class="section-label">Testimoni</span>
+        <h2>Apa Kata <span class="gradient-text">Klien Kami</span></h2>
         <div class="section-divider"></div>
+        <p class="section-subtitle" style="margin-top: 1rem; color: var(--text-secondary);">Dipercaya oleh ratusan
+          mahasiswa dan pelaku bisnis di seluruh Indonesia</p>
+      </div>
+    </div>
+
+    <!-- Infinite Scrolling Testimonials -->
+    <div class="testimonials-slider-wrap">
+      <!-- Row 1: Scrolling Left -->
+      <div class="testimonials-track track-left">
+        <!-- Slide 1 -->
+        <div class="testimonial-card glass-panel">
+          <div class="testi-header">
+            <div class="testi-avatar"><i class="ph ph-user"></i></div>
+            <div>
+              <h4 class="testi-name">Ahmad Fauzi</h4>
+              <span class="testi-meta">Mahasiswa IT, Jakarta</span>
+            </div>
+          </div>
+          <p class="testi-text">"Pengerjaan joki tugas website POS-nya sangat cepat dan responsif. Penjelasannya juga
+            detail sehingga gampang buat demo."</p>
+          <div class="testi-rating"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+              class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="testimonial-card glass-panel">
+          <div class="testi-header">
+            <div class="testi-avatar"><i class="ph ph-user"></i></div>
+            <div>
+              <h4 class="testi-name">Rian H.</h4>
+              <span class="testi-meta">Founder Startup, Bandung</span>
+            </div>
+          </div>
+          <p class="testi-text">"Website e-commerce yang modern dan lengkap dengan payment gateway. Penjualan online
+            kami meningkat drastis! Sangat profesional!"</p>
+          <div class="testi-rating"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+              class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="testimonial-card glass-panel">
+          <div class="testi-header">
+            <div class="testi-avatar"><i class="ph ph-user"></i></div>
+            <div>
+              <h4 class="testi-name">Siti Aminah</h4>
+              <span class="testi-meta">Surabaya</span>
+            </div>
+          </div>
+          <p class="testi-text">"Pengerjaan landing page profil bisnis kami sangat cepat dan hasilnya sangat premium.
+            Sangat membantu meningkatkan branding online kami!"</p>
+          <div class="testi-rating"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+              class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+        </div>
+        <!-- Slide 4 -->
+        <div class="testimonial-card glass-panel">
+          <div class="testi-header">
+            <div class="testi-avatar"><i class="ph ph-user"></i></div>
+            <div>
+              <h4 class="testi-name">Budi Pratama</h4>
+              <span class="testi-meta">Manager POS, Semarang</span>
+            </div>
+          </div>
+          <p class="testi-text">"Dashboard analytics yang dibuat sangat informatif dan realtime. Membantu sekali dalam
+            memonitor perkembangan bisnis kami sehari-hari."</p>
+          <div class="testi-rating"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+              class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+        </div>
+        <!-- Repeat for Infinite Loop -->
+        <div class="testimonial-card glass-panel">
+          <div class="testi-header">
+            <div class="testi-avatar"><i class="ph ph-user"></i></div>
+            <div>
+              <h4 class="testi-name">Ahmad Fauzi</h4>
+              <span class="testi-meta">Mahasiswa IT, Jakarta</span>
+            </div>
+          </div>
+          <p class="testi-text">"Pengerjaan joki tugas website POS-nya sangat cepat dan responsif. Penjelasannya juga
+            detail sehingga gampang buat demo."</p>
+          <div class="testi-rating"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+              class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+        </div>
+        <div class="testimonial-card glass-panel">
+          <div class="testi-header">
+            <div class="testi-avatar"><i class="ph ph-user"></i></div>
+            <div>
+              <h4 class="testi-name">Rian H.</h4>
+              <span class="testi-meta">Founder Startup, Bandung</span>
+            </div>
+          </div>
+          <p class="testi-text">"Website e-commerce yang modern dan lengkap dengan payment gateway. Penjualan online
+            kami meningkat drastis! Sangat profesional!"</p>
+          <div class="testi-rating"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+              class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+        </div>
       </div>
 
-      <div class="project-grid">
-        <!-- Project 1 -->
-        <div class="project-card glass-panel fade-up" id="project-1">
-          <div class="project-image-wrap">
-            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80"
-              alt="Jasa Landing Page Bisnis" class="project-image" />
+      <!-- Row 2: Scrolling Right -->
+      <div class="testimonials-track track-right">
+        <!-- Slide 1 -->
+        <div class="testimonial-card glass-panel">
+          <div class="testi-header">
+            <div class="testi-avatar"><i class="ph ph-user"></i></div>
+            <div>
+              <h4 class="testi-name">Diana Putri</h4>
+              <span class="testi-meta">Mahasiswa, Yogyakarta</span>
+            </div>
           </div>
-          <div class="project-content">
-            <div class="project-number">01</div>
-            <h3 class="project-title">Jasa Landing Page Bisnis</h3>
-            <p class="project-desc">Pembuatan landing page profesional dan modern untuk UMKM dan startup
-              dengan desain eye-catching dan konversi tinggi.</p>
-            <div class="project-price">
-              <i class="ph ph-tag"></i>
-              <span>Rp 300.000 – Rp 1.000.000</span>
+          <p class="testi-text">"Aplikasi mobile Android yang dibuat sangat user-friendly dan performanya smooth. Terima
+            kasih atas kerja keras Webra Joki!"</p>
+          <div class="testi-rating"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+              class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="testimonial-card glass-panel">
+          <div class="testi-header">
+            <div class="testi-avatar"><i class="ph ph-user"></i></div>
+            <div>
+              <h4 class="testi-name">Kevin Wijaya</h4>
+              <span class="testi-meta">Developer, Tangerang</span>
             </div>
-            <div class="project-tags">
-              <span class="tag">HTML/CSS</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">GSAP</span>
+          </div>
+          <p class="testi-text">"Integrasi API eksternal berjalan lancar dan dokumentasi kodenya rapi sekali. Sangat
+            membantu proses integrasi di tim kami."</p>
+          <div class="testi-rating"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+              class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="testimonial-card glass-panel">
+          <div class="testi-header">
+            <div class="testi-avatar"><i class="ph ph-user"></i></div>
+            <div>
+              <h4 class="testi-name">Nadia S.</h4>
+              <span class="testi-meta">Sistem Informasi, Malang</span>
             </div>
+          </div>
+          <p class="testi-text">"Sangat terbantu dengan bimbingan tugas pemrograman web di sini, penjelasannya detail,
+            rapi, dan programnya langsung jalan bebas bug."</p>
+          <div class="testi-rating"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+              class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+        </div>
+        <!-- Slide 4 -->
+        <div class="testimonial-card glass-panel">
+          <div class="testi-header">
+            <div class="testi-avatar"><i class="ph ph-user"></i></div>
+            <div>
+              <h4 class="testi-name">Roni Iskandar</h4>
+              <span class="testi-meta">Pebisnis, Depok</span>
+            </div>
+          </div>
+          <p class="testi-text">"Sistem kasir toko berbasis web kustom dari Webra Joki sangat mempermudah kelola stok
+            barang dan kasir toko kami secara realtime."</p>
+          <div class="testi-rating"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+              class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+        </div>
+        <!-- Repeat for Infinite Loop -->
+        <div class="testimonial-card glass-panel">
+          <div class="testi-header">
+            <div class="testi-avatar"><i class="ph ph-user"></i></div>
+            <div>
+              <h4 class="testi-name">Diana Putri</h4>
+              <span class="testi-meta">Mahasiswa, Yogyakarta</span>
+            </div>
+          </div>
+          <p class="testi-text">"Aplikasi mobile Android yang dibuat sangat user-friendly dan performanya smooth. Terima
+            kasih atas kerja keras Webra Joki!"</p>
+          <div class="testi-rating"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+              class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+        </div>
+        <div class="testimonial-card glass-panel">
+          <div class="testi-header">
+            <div class="testi-avatar"><i class="ph ph-user"></i></div>
+            <div>
+              <h4 class="testi-name">Kevin Wijaya</h4>
+              <span class="testi-meta">Developer, Tangerang</span>
+            </div>
+          </div>
+          <p class="testi-text">"Integrasi API eksternal berjalan lancar dan dokumentasi kodenya rapi sekali. Sangat
+            membantu proses integrasi di tim kami."</p>
+          <div class="testi-rating"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+              class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section-padding" id="faq">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-label">Pertanyaan Umum</span>
+        <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" style="margin-top: 1rem; color: var(--text-secondary);">Berikut adalah
+          pertanyaan-pertanyaan yang sering ditanyakan tentang layanan Webra Joki</p>
+      </div>
+
+      <div class="faq-container fade-up">
+        <!-- FAQ Item 1 -->
+        <div class="faq-item glass-panel">
+          <div class="faq-question">
+            <h3>Bagaimana cara melakukan pemesanan layanan?</h3>
+            <span class="faq-toggle"><i class="ph ph-caret-down"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Cukup pilih produk di halaman Marketplace atau isi formulir kontak untuk mengirimkan pesan WhatsApp ke
+              tim kami. Kami akan mendiskusikan kebutuhan Anda secara mendalam sebelum pengerjaan proyek dimulai.</p>
           </div>
         </div>
 
-        <!-- Project 2 -->
-        <div class="project-card glass-panel fade-up" id="project-2">
-          <div class="project-image-wrap">
-            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80"
-              alt="Joki Tugas Web Mahasiswa" class="project-image" />
+        <!-- FAQ Item 2 -->
+        <div class="faq-item glass-panel">
+          <div class="faq-question">
+            <h3>Apakah saya bisa meminta revisi?</h3>
+            <span class="faq-toggle"><i class="ph ph-caret-down"></i></span>
           </div>
-          <div class="project-content">
-            <div class="project-number">02</div>
-            <h3 class="project-title">Joki Tugas Web Mahasiswa</h3>
-            <p class="project-desc">Penyelesaian tugas dan proyek kuliah berbasis web dengan kualitas terjamin,
-              tepat waktu, dan siap dipresentasikan.</p>
-            <div class="project-price">
-              <i class="ph ph-tag"></i>
-              <span>Rp 200.000 – Rp 700.000</span>
-            </div>
-            <div class="project-tags">
-              <span class="tag">PHP</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">Bootstrap</span>
-            </div>
+          <div class="faq-answer">
+            <p>Tentu saja. Kami memberikan layanan revisi gratis sampai Anda benar-benar puas dengan hasil akhirnya,
+              asalkan revisi tersebut tidak keluar dari spesifikasi awal yang disepakati.</p>
           </div>
         </div>
 
-        <!-- Project 3 -->
-        <div class="project-card glass-panel fade-up" id="project-3">
-          <div class="project-image-wrap">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80"
-              alt="Sistem Manajemen Toko Online" class="project-image" />
+        <!-- FAQ Item 3 -->
+        <div class="faq-item glass-panel">
+          <div class="faq-question">
+            <h3>Berapa lama estimasi pengerjaan proyek?</h3>
+            <span class="faq-toggle"><i class="ph ph-caret-down"></i></span>
           </div>
-          <div class="project-content">
-            <div class="project-number">03</div>
-            <h3 class="project-title">Sistem Manajemen Toko Online</h3>
-            <p class="project-desc">Pembuatan toko online lengkap dengan panel admin, manajemen produk,
-              keranjang belanja, dan laporan penjualan otomatis.</p>
-            <div class="project-price">
-              <i class="ph ph-tag"></i>
-              <span>Rp 2.000.000 – Rp 5.000.000</span>
-            </div>
-            <div class="project-tags">
-              <span class="tag">PHP</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">Tailwind</span>
-            </div>
+          <div class="faq-answer">
+            <p>Waktu pengerjaan bervariasi bergantung pada skala proyek. Tugas kuliah sederhana atau landing page bisa
+              diselesaikan dalam 1-3 hari, sedangkan untuk sistem manajemen kompleks membutuhkan waktu sekitar 1-2
+              minggu.</p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="faq-item glass-panel">
+          <div class="faq-question">
+            <h3>Apakah ada garansi jika terjadi error atau bug?</h3>
+            <span class="faq-toggle"><i class="ph ph-caret-down"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Ya, kami memberikan garansi fungsional penuh. Jika Anda menemukan bug atau error setelah pengerjaan
+              selesai, Anda dapat langsung melaporkannya dan tim kami akan segera memperbaikinya tanpa tambahan biaya.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 5 -->
+        <div class="faq-item glass-panel">
+          <div class="faq-question">
+            <h3>Bagaimana sistem pembayarannya?</h3>
+            <span class="faq-toggle"><i class="ph ph-caret-down"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Kami menggunakan sistem pembayaran DP (Down Payment) sebesar 50% di awal proyek sebagai bukti kesepakatan
+              pengerjaan. Sisa pelunasan dibayarkan setelah proyek selesai kami demo-kan dan Anda menyetujuinya.</p>
           </div>
         </div>
       </div>
@@ -472,17 +921,60 @@
             </div>
           </div>
           <div class="form-group">
-            <label for="form-subject">Jenis Layanan</label>
+            <label for="form-subject">Pilih Paket Layanan</label>
             <div class="input-wrap">
-              <i class="ph ph-chat-text input-icon"></i>
-              <input type="text" id="form-subject" name="subject"
-                placeholder="Contoh: Joki Tugas, Landing Page, Toko Online...">
+              <i class="ph ph-squares-four input-icon"></i>
+              <select id="form-subject" name="subject" required
+                style="width: 100%; background: transparent; border: none; outline: none; color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem; padding-left: 2.8rem; height: 50px; cursor: pointer; -webkit-appearance: none; -moz-appearance: none; appearance: none;">
+                <option value="" disabled selected style="background: var(--bg-color-alt); color: var(--text-muted);">
+                  Pilih Paket Layanan...</option>
+                <option value="Landing Page / Company Profile"
+                  style="background: var(--bg-color-alt); color: var(--text-primary);">Landing Page / Company Profile
+                  (Mulai Rp 300rb)</option>
+                <option value="Joki Tugas / Proyek Kuliah IT"
+                  style="background: var(--bg-color-alt); color: var(--text-primary);">Joki Tugas / Proyek Kuliah IT
+                  (Mulai Rp 79rb)</option>
+                <option value="Toko Online / E-Commerce"
+                  style="background: var(--bg-color-alt); color: var(--text-primary);">Toko Online / E-Commerce (Mulai
+                  Rp 1.5jt)</option>
+                <option value="Sistem Informasi / Custom CRUD"
+                  style="background: var(--bg-color-alt); color: var(--text-primary);">Sistem Informasi / Custom CRUD
+                  (Mulai Rp 800rb)</option>
+                <option value="Kustom Proyek Lainnya"
+                  style="background: var(--bg-color-alt); color: var(--text-primary);">Kustom Proyek Lainnya</option>
+              </select>
+              <i class="ph ph-caret-down"
+                style="position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-secondary); font-size: 0.9rem;"></i>
             </div>
           </div>
           <div class="form-group">
-            <label for="form-message">Detail Kebutuhan</label>
+            <label for="form-budget">Estimasi Budget</label>
+            <div class="input-wrap">
+              <i class="ph ph-coins input-icon"></i>
+              <select id="form-budget" name="budget" required
+                style="width: 100%; background: transparent; border: none; outline: none; color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem; padding-left: 2.8rem; height: 50px; cursor: pointer; -webkit-appearance: none; -moz-appearance: none; appearance: none;">
+                <option value="" disabled selected style="background: var(--bg-color-alt); color: var(--text-muted);">
+                  Pilih Rentang Budget...</option>
+                <option value="Di bawah Rp 300.000"
+                  style="background: var(--bg-color-alt); color: var(--text-primary);">Di bawah Rp 300.000</option>
+                <option value="Rp 300.000 - Rp 1.000.000"
+                  style="background: var(--bg-color-alt); color: var(--text-primary);">Rp 300.000 - Rp 1.000.000
+                </option>
+                <option value="Rp 1.000.000 - Rp 3.000.000"
+                  style="background: var(--bg-color-alt); color: var(--text-primary);">Rp 1.000.000 - Rp 3.000.000
+                </option>
+                <option value="Di atas Rp 3.000.000"
+                  style="background: var(--bg-color-alt); color: var(--text-primary);">Di atas Rp 3.000.000</option>
+              </select>
+              <i class="ph ph-caret-down"
+                style="position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-secondary); font-size: 0.9rem;"></i>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="form-message">Detail Kebutuhan & Spesifikasi</label>
             <textarea id="form-message" name="message" rows="5"
-              placeholder="Ceritakan detail proyek, deadline, dan budget Anda..." required></textarea>
+              placeholder="Ceritakan detail proyek, fitur utama yang diinginkan, dan deadline pengerjaan..."
+              required></textarea>
           </div>
           <button type="button" class="btn btn-primary btn-full" id="form-submit">
             <i class="ph ph-whatsapp-logo"></i>
@@ -500,15 +992,31 @@
   <footer id="main-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="logo">
-          <span class="logo-bracket">&lt;</span>WEBRA JOKI<span class="logo-bracket">/&gt;</span>
-        </span>
-        <p>Webra Joki — Solusi website profesional untuk semua kebutuhan digitalmu.</p>
+        <a href="#home" class="logo-container" style="display: inline-flex; align-items: center; gap: 0.75rem;">
+          <div class="logo-wrapper"
+            style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: rgba(99, 102, 241, 0.1); border-radius: 8px; border: 1px solid rgba(99, 102, 241, 0.25);">
+            <img src="assets/logo.png" alt="Webra Joki" class="logo-img"
+              style="max-height: 100%; max-width: 100%; object-fit: contain;"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <svg class="logo-svg-fallback" viewBox="0 0 100 100"
+              style="display: none; width: 20px; height: 20px; fill: none; stroke: var(--accent-color); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round;">
+              <polyline points="30 20 10 50 30 80"></polyline>
+              <polyline points="70 20 90 50 70 80"></polyline>
+              <line x1="60" y1="15" x2="40" y2="85" stroke="var(--accent-secondary)"></line>
+            </svg>
+          </div>
+          <span class="logo-text"
+            style="font-family: var(--font-heading); font-weight: 800; font-size: 1.2rem; letter-spacing: 0.5px;">WEBRA
+            <span class="gradient-text">JOKI</span></span>
+        </a>
+        <p style="margin-top: 1rem; color: var(--text-secondary);">Webra Joki — Solusi website profesional dan joki
+          tugas IT terpercaya untuk semua kebutuhan digitalmu.</p>
       </div>
       <div class="footer-links">
         <a href="#about">Tentang Kami</a>
         <a href="#skills">Layanan</a>
-        <a href="#projects">Portofolio</a>
+        <a href="#marketplace">Marketplace</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Order Sekarang</a>
       </div>
       <div class="footer-socials">
