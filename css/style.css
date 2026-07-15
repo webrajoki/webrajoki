@@ -1848,36 +1848,14 @@ footer {
   line-height: 1.7;
 }
 
-/* ============================================
-   RESPONSIVE DESIGN ADAPTATIONS
-   ============================================ */
-@media (max-width: 1024px) {
-  .market-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
 
-@media (max-width: 768px) {
-  .market-grid {
-    grid-template-columns: 1fr;
-  }
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-  .testimonial-card {
-    width: 320px;
-  }
-}
 
 /* ============================================
    SERVICES SECTION (PRICING PACKAGES)
    ============================================ */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
   margin-top: 2rem;
 }
@@ -2026,4 +2004,22 @@ footer {
 .input-wrap select option {
   background-color: var(--bg-color-alt);
   color: var(--text-primary);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN ADAPTATIONS
+   ============================================ */
+@media (max-width: 1024px) {
+  .market-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .market-grid {
+    grid-template-columns: 1fr;
+  }
+  .testimonial-card {
+    width: 320px;
+  }
 }
