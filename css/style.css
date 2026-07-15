@@ -463,15 +463,19 @@ nav.scrolled {
 .hero-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   gap: 3rem;
   padding-top: 120px;
   padding-bottom: 80px;
 }
 
 .hero-content {
-  flex: 1;
-  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 800px;
   z-index: 10;
 }
 
@@ -516,6 +520,7 @@ nav.scrolled {
   margin-bottom: 1.5rem;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.3rem;
   min-height: 2rem;
   flex-wrap: wrap;
@@ -541,8 +546,8 @@ nav.scrolled {
 .hero-desc {
   font-size: 1.1rem;
   color: var(--text-secondary);
-  margin-bottom: 2.5rem;
-  max-width: 520px;
+  margin: 0 auto 2.5rem;
+  max-width: 650px;
   line-height: 1.8;
 }
 
@@ -550,12 +555,14 @@ nav.scrolled {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
+  justify-content: center;
   margin-bottom: 2.5rem;
 }
 
 .hero-socials {
   display: flex;
   gap: 1rem;
+  justify-content: center;
 }
 
 .social-icon {

@@ -156,8 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     .from('.typed-wrapper', { y: 30, opacity: 0, duration: 0.7 }, '-=0.5')
     .from('.hero-desc', { y: 30, opacity: 0, duration: 0.7 }, '-=0.5')
     .from('.hero-btns .btn', { y: 20, opacity: 0, duration: 0.5, stagger: 0.15 }, '-=0.4')
-    .from('.hero-socials .social-icon', { y: 20, opacity: 0, duration: 0.4, stagger: 0.1 }, '-=0.3')
-    .from('.hero-3d-character', { x: 80, opacity: 0, duration: 1.2, ease: 'power2.out' }, 0.5);
+    .from('.hero-socials .social-icon', { y: 20, opacity: 0, duration: 0.4, stagger: 0.1 }, '-=0.3');
 
   // ============================================================
   // 6. SCROLL REVEAL ANIMATIONS (IntersectionObserver — no conflict)
